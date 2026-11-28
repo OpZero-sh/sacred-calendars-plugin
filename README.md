@@ -22,7 +22,7 @@ In Claude Code, run these commands in a session and reload plugins if prompted.
 /plugin install sacred-calendars@opzero
 ```
 
-In Claude chat or Cowork, open the installed plugin’s Connectors tab and connect Liturgical Year and Jewish Calendar. Both are public and need no sign in.
+In Claude chat or Cowork, open the installed plugin’s Connectors tab and connect Liturgical Year and Jewish Calendar. Liturgical Year is public and needs no sign in. Jewish Calendar asks you to sign in with a free OpZero account the first time you connect it; you can create the account on that sign-in page.
 
 ## What is included
 
@@ -52,9 +52,9 @@ The plugin talks to two remote MCP servers run by OpZero. It contacts no other h
 | Connector | Host | Sign in | What it receives |
 | --- | --- | --- | --- |
 | Liturgical Year | `liturgical-year.mcp.opzero.sh` | None | The date or year you ask about |
-| Jewish Calendar | `jewish-calendar.mcp.opzero.sh` | None | The date or date range, the Israel or Diaspora choice, and for Shabbat times the coordinates, time zone and candle lighting offset you supply |
+| Jewish Calendar | `jewish-calendar.mcp.opzero.sh` | Free OpZero account (OAuth) | The date or date range, the Israel or Diaspora choice, and for Shabbat times the coordinates, time zone and candle lighting offset you supply |
 
-Both services state that they do not store requests. City centre coordinates are enough for a city level answer, so there is no need to give a home address. The church calendar is computed on the server. The Jewish Calendar server draws its data from Hebcal and keeps a cached copy of that public data.
+Both services state that they do not store requests. Jewish Calendar sees your OpZero user id and sign-in email on each request only to confirm you are signed in, and keeps no per-user records. City centre coordinates are enough for a city level answer, so there is no need to give a home address. The church calendar is computed on the server. The Jewish Calendar server draws its data from Hebcal and keeps a cached copy of that public data.
 
 The repository also holds settings files for other assistants. Claude does not run them, and nothing in the plugin calls them. The two scripts that use them are not in this repository. They live in the catalog repository, [OpZero-sh/plugins](https://github.com/OpZero-sh/plugins).
 

@@ -22,7 +22,7 @@ From a checkout of this repository, run `grok plugin validate .` and `grok plugi
 
 ## Grok API
 
-The example script is not in this repository. Clone [OpZero-sh/plugins](https://github.com/OpZero-sh/plugins) beside this checkout, then preview a request from this checkout with Python 3. Add `XAI_API_KEY` in your environment and omit `--dry-run` to send it. Use `--model` to select a model enabled for your account. The example requests a focused set of product tools; its tool list is in [grok-servers.json](integrations/grok-servers.json).
+The example script is not in this repository. Clone [OpZero-sh/plugins](https://github.com/OpZero-sh/plugins) beside this checkout, then preview a request from this checkout with Python 3. Add `XAI_API_KEY` in your environment and omit `--dry-run` to send it. Use `--model` to select a model enabled for your account. The example requests a focused set of product tools; its tool list is in [grok-servers.json](integrations/grok-servers.json). Jewish Calendar requires sign in, so a request that uses it must carry an OAuth access token for an OpZero account in the MCP server's authorization field; without one only the Liturgical Year tools answer.
 
 ```sh
 python3 ../plugins/tools/grok_example.py --dry-run 'When are Western Easter and Orthodox Pascha in 2027?'
@@ -32,7 +32,7 @@ python3 ../plugins/tools/grok_example.py --dry-run 'When are Western Easter and 
 
 ## Muse Code
 
-From the repository root, validate and install the native plugin. Approve its public MCP connections, then start a new Muse session.
+From the repository root, validate and install the native plugin. Approve its MCP connections, then start a new Muse session. Liturgical Year is public; Jewish Calendar asks you to sign in with a free OpZero account the first time it connects.
 
 ```sh
 muse plugins validate .
